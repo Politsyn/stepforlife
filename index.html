@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>Живой шаг — Онлайн-интенсив 18–22 мая</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--amber:#c07840;--amber-d:#9a5e2c;--sand:#f7f2eb;--sand2:#e8d8c0;--sand3:#d4c0a0;--bg:#fffdf9;--text:#1a1208;--text2:#8a7060;--text3:#c0a888;--border:#e8ddd0;--navy:#0d1b2e;--navy-card:#132338;--navy-border:#1e3350;--teal:#4fc9c9;--text-light:#b0c4d8}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-variant-numeric:tabular-nums}
+body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 40px}
+section{padding:100px 0}
+
+@keyframes drift{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.85)}}
+@keyframes scrollLine{0%{top:0;opacity:1}100%{top:100%;opacity:0}}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s ease}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .6s ease,transform .6s ease}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible,.reveal-left.visible,.reveal-right.visible{opacity:1;transform:translate(0)}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}.delay-4{transition-delay:.4s}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:background .3s,backdrop-filter .3s}
+header.scrolled{background:rgba(255,253,249,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-size:18px;font-weight:800;letter-spacing:.04em;color:var(--text);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--amber)}
+.countdown{display:flex;gap:14px;align-items:center}
+.countdown-unit{text-align:center}
+.countdown-num{font-size:22px;font-weight:700;color:var(--text);line-height:1;display:block}
+.countdown-label{font-size:10px;color:var(--text2);letter-spacing:.06em;text-transform:uppercase}
+.countdown-sep{font-size:20px;font-weight:300;color:var(--text3);margin-bottom:12px}
+.btn-cta{background:var(--amber);color:#fff;border:none;border-radius:8px;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .2s,transform .15s}
+.btn-cta:hover{background:var(--amber-d);transform:translateY(-1px)}
+
+/* HERO */
+#hero{background:var(--navy);padding:160px 0 100px;position:relative;overflow:hidden}
+.wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:26vw;font-weight:800;color:rgba(255,255,255,.03);white-space:nowrap;pointer-events:none;user-select:none;animation:drift 20s ease-in-out infinite alternate}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:blink 2s infinite;flex-shrink:0}
+#hero h1{font-size:82px;font-weight:800;line-height:1.05;color:#fff;margin-bottom:28px;max-width:800px}
+#hero h1 em{color:var(--teal);font-style:italic}
+.hero-sub{font-size:18px;font-weight:400;color:var(--text-light);max-width:560px;line-height:1.65;margin-bottom:44px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:64px}
+.btn-primary{background:var(--amber);color:#fff;border:none;border-radius:8px;padding:16px 32px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s,transform .15s}
+.btn-primary:hover{background:var(--amber-d);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:8px;padding:16px 32px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;transition:border-color .2s,transform .15s}
+.btn-outline:hover{border-color:#fff;transform:translateY(-2px)}
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--navy-border);border-radius:12px;overflow:hidden;position:relative;z-index:1}
+.stat-card{background:var(--navy-card);padding:28px 24px;text-align:center}
+.stat-num{font-size:38px;font-weight:800;color:#fff;line-height:1;display:block;margin-bottom:6px}
+.stat-label{font-size:13px;color:var(--text-light)}
+.scroll-hint{display:flex;align-items:center;gap:12px;margin-top:48px;color:var(--text-light);font-size:12px;letter-spacing:.08em}
+.scroll-line{width:2px;height:40px;background:rgba(255,255,255,.15);border-radius:2px;position:relative;overflow:hidden}
+.scroll-line::after{content:'';position:absolute;left:0;width:2px;height:50%;background:var(--teal);border-radius:2px;animation:scrollLine 1.8s infinite}
+
+/* ОБЩИЕ ЗАГОЛОВКИ */
+.sec-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;display:block}
+.sec-tag.teal{color:var(--teal)}
+h2{font-size:48px;font-weight:800;line-height:1.1;color:var(--text);margin-bottom:16px}
+h2.light{color:#fff}
+.sec-sub{font-size:17px;color:var(--text2);line-height:1.65;margin-bottom:56px}
+.sec-sub.light{color:var(--text-light)}
+
+/* ДЛЯ КОГО */
+#for-whom{background:var(--bg)}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:56px}
+.pain-card{background:var(--bg);padding:32px 28px;transition:background .2s}
+.pain-card:hover{background:var(--sand)}
+.pain-num{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--amber);margin-bottom:14px;display:block}
+.pain-title{font-size:18px;font-weight:700;margin-bottom:12px}
+.pain-desc{font-size:15px;color:var(--text2);line-height:1.65}
+
+/* НЕ ПОДХОДИТ */
+#not-for{background:var(--sand)}
+.not-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.not-card{background:var(--bg);border-radius:12px;padding:28px;border:1px solid var(--border)}
+.not-icon{font-size:28px;margin-bottom:14px}
+.not-title{font-size:16px;font-weight:700;margin-bottom:10px}
+.not-desc{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* НАУЧНАЯ БАЗА */
+#science{background:var(--bg)}
+.science-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+.science-card{background:var(--sand);border-radius:12px;padding:32px;border:1px solid var(--border);transition:transform .2s}
+.science-card:hover{transform:translateY(-4px)}
+.science-num{font-size:52px;font-weight:800;color:var(--amber);display:block;margin-bottom:8px;line-height:1}
+.science-label{font-size:15px;font-weight:600;margin-bottom:6px}
+.science-desc{font-size:14px;color:var(--text2)}
+.rct-badge{display:inline-flex;align-items:center;gap:8px;margin-top:40px;padding:10px 18px;border:1px solid var(--teal);border-radius:4px;color:var(--teal);font-size:13px;font-weight:600;text-decoration:none;transition:background .2s}
+.rct-badge:hover{background:rgba(79,201,201,.08)}
+.science-note{display:block;font-size:12px;color:var(--text3);margin-top:16px}
+
+/* ДОКАЗАТЕЛЬНАЯ БАЗА */
+#evidence{background:var(--navy)}
+.evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border:1px solid var(--navy-border);border-radius:12px;overflow:hidden;margin-top:48px}
+.ev-card{background:var(--navy-card);padding:32px 28px}
+.ev-metric{font-size:48px;font-weight:800;line-height:1;display:block;margin-bottom:10px}
+.ev-metric.neg{color:#fff}.ev-metric.pos{color:var(--teal)}
+.ev-name{font-size:14px;font-weight:600;color:var(--text-light);margin-bottom:6px}
+.ev-pval{font-size:12px;color:rgba(176,196,216,.6);margin-bottom:4px}
+.ev-note{font-size:11px;color:rgba(176,196,216,.5);font-style:italic}
+.ev-footnote{font-size:12px;color:rgba(176,196,216,.5);margin-top:24px}
+
+/* ПРОГРАММА */
+#program{background:var(--bg)}
+.program-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:48px}
+.program-quote{border-left:3px solid var(--amber);padding-left:28px;font-size:18px;line-height:1.8;color:var(--text2);font-style:italic}
+.prog-group{margin-bottom:36px}
+.prog-group-title{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:20px}
+.prog-item{display:flex;gap:16px;margin-bottom:20px}
+.prog-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0;margin-top:8px}
+.prog-item-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.prog-item-desc{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* ФОРМАТ */
+#format{background:var(--sand)}
+.format-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:56px}
+.format-num-card{background:var(--bg);border-radius:12px;padding:32px 24px;border:1px solid var(--border);text-align:center}
+.fmt-big{font-size:56px;font-weight:800;color:var(--text);line-height:1}
+.fmt-tag{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:4px 0 10px;display:block}
+.fmt-title{font-size:15px;font-weight:700;margin-bottom:6px}
+.fmt-desc{font-size:13px;color:var(--text2);line-height:1.5}
+.format-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.format-card{background:var(--bg);border-radius:12px;padding:28px;border:1px solid var(--border);position:relative;overflow:hidden;transition:background .2s}
+.format-card:hover{background:var(--sand)}
+.format-card.full{grid-column:1/-1}
+.fc-bg-num{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:100px;font-weight:800;color:rgba(26,18,8,.04);line-height:1;pointer-events:none;user-select:none}
+.fc-title{font-size:17px;font-weight:700;margin-bottom:8px}
+.fc-desc{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* ДНИ */
+#days{background:var(--bg)}
+.days-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+.days-arrows{display:flex;gap:12px}
+.day-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text);transition:border-color .2s,background .2s}
+.day-arrow:hover{border-color:var(--amber);background:var(--sand)}
+#daysScroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+#daysScroll:active{cursor:grabbing}
+#daysScroll::-webkit-scrollbar{height:4px}
+#daysScroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.day-card{flex-shrink:0;width:280px;border:1px solid var(--border);border-radius:12px;padding:28px 24px;scroll-snap-align:start;background:var(--bg);transition:transform .2s,border-color .2s}
+.day-card:hover{transform:translateY(-4px);border-color:var(--amber)}
+.day-card.day-zero{background:var(--sand);border-style:dashed}
+.day-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;display:block}
+.day-title{font-size:17px;font-weight:700;margin-bottom:16px}
+.day-topics{list-style:none;margin-bottom:20px}
+.day-topics li{font-size:14px;color:var(--text2);padding:4px 0 4px 16px;position:relative;line-height:1.5}
+.day-topics li::before{content:'•';color:var(--amber);position:absolute;left:0}
+.day-time{font-size:13px;font-weight:700;color:var(--amber)}
+
+/* КОМАНДА */
+#team{background:var(--bg)}
+#teamScroll{display:flex;gap:20px;overflow-x:auto;cursor:grab;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;margin-top:48px}
+#teamScroll:active{cursor:grabbing}
+#teamScroll::-webkit-scrollbar{height:4px}
+#teamScroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.team-card{flex-shrink:0;width:220px}
+.team-photo{width:220px;height:290px;border-radius:12px;overflow:hidden;background:var(--sand2);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.team-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.team-initials{font-size:32px;font-weight:700;color:var(--amber)}
+.team-name{font-size:16px;font-weight:700;margin-bottom:4px}
+.team-role{font-size:13px;color:var(--text2)}
+.team-cert{display:flex;align-items:flex-start;gap:10px;margin-top:40px;padding:20px 24px;background:var(--sand);border-radius:8px;border:1px solid var(--border)}
+.team-cert-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0;margin-top:5px}
+.team-cert-text{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* ДМИТРИЙ */
+#dmitry{background:var(--sand)}
+.dmitry-layout{display:grid;grid-template-columns:280px 1fr;gap:64px;align-items:start}
+.dmitry-avatar{width:200px;height:200px;border-radius:50%;overflow:hidden;background:var(--sand2);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.dmitry-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.dmitry-initials{font-size:48px;font-weight:700;color:var(--amber)}
+.dmitry-caption{font-size:13px;color:var(--text2);text-align:center;line-height:1.5}
+h3{font-size:28px;font-weight:800;margin-bottom:24px}
+.fact-list{list-style:none;margin-bottom:24px}
+.fact-list li{font-size:15px;color:var(--text2);line-height:1.65;padding:6px 0 6px 20px;position:relative;border-bottom:1px solid var(--border)}
+.fact-list li:last-child{border-bottom:none}
+.fact-list li::before{content:'·';color:var(--amber);position:absolute;left:0;font-size:20px;top:4px}
+.dmitry-note{font-size:13px;color:var(--text3);font-style:italic}
+
+/* ТАРИФЫ */
+#pricing{background:var(--bg)}
+.pricing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px;max-width:780px;margin-left:auto;margin-right:auto}
+.pricing-card{border:1px solid var(--border);border-radius:16px;padding:40px 36px;transition:transform .2s,border-color .2s}
+.pricing-card:hover{transform:translateY(-3px);border-color:var(--sand2)}
+.pricing-card.featured{border-color:var(--amber);background:var(--sand);position:relative}
+.pricing-badge{display:inline-block;background:var(--amber);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:16px}
+.pricing-name{font-size:20px;font-weight:800;margin-bottom:8px}
+.pricing-price{font-size:44px;font-weight:800;color:var(--text);line-height:1;margin-bottom:32px}
+.pricing-price span{font-size:20px;font-weight:400;color:var(--text2)}
+.pricing-list{list-style:none;margin-bottom:36px}
+.pricing-list li{font-size:14px;color:var(--text2);padding:8px 0 8px 20px;position:relative;border-bottom:1px solid var(--border)}
+.pricing-list li:last-child{border-bottom:none}
+.pricing-list li::before{content:'✓';color:var(--amber);position:absolute;left:0;font-weight:700}
+.btn-pricing{width:100%;padding:16px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s,transform .15s}
+.btn-pricing.primary{background:var(--amber);color:#fff;border:none}
+.btn-pricing.primary:hover{background:var(--amber-d);transform:translateY(-1px)}
+.btn-pricing.secondary{background:transparent;color:var(--amber);border:2px solid var(--amber)}
+.btn-pricing.secondary:hover{background:var(--amber);color:#fff}
+
+/* FAQ */
+#faq{background:var(--bg)}
+.faq-list{margin-top:48px;border-top:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;background:none;border:none;cursor:pointer;font-family:inherit;text-align:left}
+.faq-q{font-size:17px;font-weight:600;color:var(--text);transition:color .2s}
+.faq-icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text2);transition:transform .2s,color .2s,border-color .2s}
+.faq-item.open .faq-icon{transform:rotate(45deg);color:var(--amber);border-color:var(--amber)}
+.faq-item.open .faq-q{color:var(--amber)}
+.faq-body{font-size:15px;color:var(--text2);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s}
+.faq-body.open{max-height:400px;padding-bottom:24px}
+
+/* CTA ФОРМА */
+#cta{background:var(--sand);position:relative;overflow:hidden}
+.cta-wm{position:absolute;bottom:-5%;left:50%;transform:translateX(-50%);font-size:22vw;font-weight:800;color:rgba(26,18,8,.035);white-space:nowrap;pointer-events:none;user-select:none}
+.cta-inner{position:relative;z-index:1;max-width:560px;margin:0 auto;text-align:center}
+#form-anchor{position:absolute;top:-100px}
+.form-box{background:var(--bg);border-radius:16px;padding:48px;border:1px solid var(--border);margin-top:48px;text-align:left}
+.form-field{margin-bottom:20px}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px}
+.form-input{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:15px;color:var(--text);background:var(--bg);transition:border-color .2s}
+.form-input:focus{outline:none;border-color:var(--amber)}
+.form-opt{font-size:11px;color:var(--text3);margin-left:4px}
+.form-submit{width:100%;padding:18px;background:var(--amber);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s;margin-top:8px}
+.form-submit:hover{background:var(--amber-d)}
+.form-submit:disabled{opacity:.7;cursor:default}
+#form-status{margin-top:16px;font-size:14px;font-weight:600;text-align:center;min-height:20px}
+#form-status.success{color:#2a8a4a}
+#form-status.error{color:var(--amber)}
+.cta-direct{margin-top:24px;font-size:14px;color:var(--text2);text-align:center}
+.cta-direct a{color:var(--amber);text-decoration:none;font-weight:600}
+.cta-direct a:hover{text-decoration:underline}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:32px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-logo{font-size:15px;font-weight:800;color:var(--text);text-decoration:none}
+.footer-logo span{color:var(--amber)}
+.footer-links a{font-size:14px;color:var(--text2);text-decoration:none}
+.footer-links a:hover{color:var(--amber)}
+.footer-copy{font-size:12px;color:var(--text3)}
+
+/* АДАПТИВНОСТЬ */
+@media(max-width:900px){
+  #hero h1{font-size:58px}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .pain-grid{grid-template-columns:repeat(2,1fr)}
+  .not-grid{grid-template-columns:1fr}
+  .science-grid{grid-template-columns:1fr}
+  .evidence-grid{grid-template-columns:repeat(2,1fr)}
+  .format-nums{grid-template-columns:repeat(2,1fr)}
+  .dmitry-layout{grid-template-columns:1fr}
+  .program-layout{grid-template-columns:1fr;gap:40px}
+  .pricing-grid{grid-template-columns:1fr;max-width:440px}
+}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  section{padding:60px 0}
+  h2{font-size:26px}
+  .countdown{display:none}
+  #hero{padding:90px 0 60px}
+  #hero h1{font-size:34px}
+  .hero-sub{font-size:15px}
+  .hero-btns{flex-direction:column}
+  .btn-primary,.btn-outline{width:100%;text-align:center}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .pain-grid{grid-template-columns:1fr}
+  .not-grid{grid-template-columns:1fr}
+  .science-grid{grid-template-columns:1fr}
+  .evidence-grid{grid-template-columns:1fr}
+  .format-nums{grid-template-columns:1fr 1fr}
+  .format-cards{grid-template-columns:1fr}
+  .format-card.full{grid-column:auto}
+  .program-layout{grid-template-columns:1fr}
+  .day-card{width:80vw}
+  .dmitry-layout{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .form-box{padding:28px 20px}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="wrap">
+    <div class="header-inner">
+      <a href="#" class="logo">ЖИВОЙ <span>ШАГ</span></a>
+      <div class="countdown" id="countdown">
+        <div class="countdown-unit"><span class="countdown-num" id="cd-d">00</span><span class="countdown-label">дней</span></div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-h">00</span><span class="countdown-label">часов</span></div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-m">00</span><span class="countdown-label">минут</span></div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit"><span class="countdown-num" id="cd-s">00</span><span class="countdown-label">секунд</span></div>
+      </div>
+      <button class="btn-cta" onclick="scrollToForm()">Занять место</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wm" aria-hidden="true">Живой Шаг</div>
+  <div class="wrap">
+    <div class="hero-badge reveal"><span class="live-dot"></span>18 — 22 мая · Онлайн</div>
+    <h1 class="reveal delay-1">Пять дней, чтобы <em>пересобрать</em> себя</h1>
+    <p class="hero-sub reveal delay-2">Онлайн-интенсив для предпринимателей и руководителей, которые хотят адаптироваться в современных условиях с минимальными потерями</p>
+    <div class="hero-btns reveal delay-3">
+      <button class="btn-primary" onclick="scrollToForm()">Хочу участвовать</button>
+      <button class="btn-outline" onclick="document.getElementById('for-whom').scrollIntoView({behavior:'smooth'})">Узнать подробнее ↓</button>
+    </div>
+    <div class="stats-strip reveal delay-4">
+      <div class="stat-card"><span class="stat-num">–21%</span><span class="stat-label">снижение тревожности</span></div>
+      <div class="stat-card"><span class="stat-num">–12%</span><span class="stat-label">снижение депрессии</span></div>
+      <div class="stat-card"><span class="stat-num">60K+</span><span class="stat-label">участников по миру</span></div>
+      <div class="stat-card"><span class="stat-num">5 дней</span><span class="stat-label">интенсивной работы</span></div>
+    </div>
+    <div class="scroll-hint reveal"><div class="scroll-line"></div>Листай</div>
+  </div>
+</section>
+
+<!-- ДЛЯ КОГО -->
+<section id="for-whom">
+  <div class="wrap">
+    <span class="sec-tag reveal">Для кого</span>
+    <h2 class="reveal">Узнаёте себя?</h2>
+    <p class="sec-sub reveal">Шесть портретов людей, которым этот интенсив написан.</p>
+    <div class="pain-grid">
+      <div class="pain-card reveal"><span class="pain-num">01</span><div class="pain-title">Внешне держусь, внутри пусто</div><div class="pain-desc">Бизнес работает, KPI выполнены — а смысл куда-то исчез. Ты больше не живёшь, ты обслуживаешь роль.</div></div>
+      <div class="pain-card reveal delay-1"><span class="pain-num">02</span><div class="pain-title">Не могу выключиться</div><div class="pain-desc">Голова работает даже на диване. Отпуск не восстанавливает. Ты давно не помнишь, каково это — просто быть.</div></div>
+      <div class="pain-card reveal delay-2"><span class="pain-num">03</span><div class="pain-title">Всё держится на мне</div><div class="pain-desc">Делегировал задачи, но не ответственность. Компания — это ты. Без тебя рушится. Ты стал инфраструктурой.</div></div>
+      <div class="pain-card reveal"><span class="pain-num">04</span><div class="pain-title">Одиночество лидера</div><div class="pain-desc">Не с кем поговорить честно. Команда видит роль, партнёры — интересы. Настоящий разговор — редкость.</div></div>
+      <div class="pain-card reveal delay-1"><span class="pain-num">05</span><div class="pain-title">Решения в тумане</div><div class="pain-desc">Много неопределённости, мало ясности. Ты принимаешь решения из усталости, а не из понимания.</div></div>
+      <div class="pain-card reveal delay-2"><span class="pain-num">06</span><div class="pain-title">Злость на культ продуктивности</div><div class="pain-desc">Бесит среда, где усталость — плохой брендинг. Где лидер обязан быть источником энергии, даже когда пуст.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- НЕ ПОДХОДИТ -->
+<section id="not-for">
+  <div class="wrap">
+    <span class="sec-tag reveal">Честно</span>
+    <h2 class="reveal">Интенсив не для вас, если…</h2>
+    <div class="not-grid">
+      <div class="not-card reveal"><div class="not-icon">🚫</div><div class="not-title">Острая клиническая ситуация</div><div class="not-desc">Суицидальные мысли, острый психоз, активная зависимость — сначала нужна специализированная помощь. Интенсив идёт параллельно, но не вместо.</div></div>
+      <div class="not-card reveal delay-1"><div class="not-icon">🔮</div><div class="not-title">Ищете «волшебный совет»</div><div class="not-desc">Метод работает только если вы готовы быть субъектом собственного восстановления. Готовых ответов не будет.</div></div>
+      <div class="not-card reveal delay-2"><div class="not-icon">⏱</div><div class="not-title">Нет 2.5 часов в день</div><div class="not-desc">Плотность формата критична для результата. Если не можете выделить время с понедельника по пятницу — лучше подождать следующего потока.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- НАУЧНАЯ БАЗА -->
+<section id="science">
+  <div class="wrap">
+    <span class="sec-tag reveal">Научная база</span>
+    <h2 class="reveal">Метод, за которым стоит наука</h2>
+    <p class="sec-sub reveal">Исследования проводились совместно с ПМГМУ им. И.М. Сеченова. Результаты измерены в независимых выборках.</p>
+    <div class="science-grid">
+      <div class="science-card reveal"><span class="science-num">+18,69%</span><div class="science-label">Качество жизни (WHOQOL)</div><div class="science-desc">Улучшение по шкале качества жизни ВОЗ</div></div>
+      <div class="science-card reveal delay-1"><span class="science-num">+18,07%</span><div class="science-label">Психическое здоровье</div><div class="science-desc">Рост по субшкале психического здоровья</div></div>
+      <div class="science-card reveal delay-2"><span class="science-num">+25,31%</span><div class="science-label">Социальные отношения</div><div class="science-desc">Улучшение качества социальных связей</div></div>
+      <div class="science-card reveal delay-3"><span class="science-num">+26,94%</span><div class="science-label">Окружающая среда</div><div class="science-desc">Удовлетворённость жизненным контекстом</div></div>
+    </div>
+    <a href="https://clinicaltrials.gov/study/NCT07276451" target="_blank" rel="noopener" class="rct-badge reveal">
+      <span>●</span> RCT зарегистрирован · NCT07276451 · Nova University Lisbon
+    </a>
+    <span class="science-note reveal">Исследование 2024</span>
+  </div>
+</section>
+
+<!-- ДОКАЗАТЕЛЬНАЯ БАЗА -->
+<section id="evidence">
+  <div class="wrap">
+    <span class="sec-tag teal reveal">Доказательная база</span>
+    <h2 class="light reveal">Что измеримо меняется</h2>
+    <p class="sec-sub light reveal">Данные трёх независимых исследований с 2014 по 2024 год. Инструменты: WHOQOL, GAD-7, PHQ-9.</p>
+    <div class="evidence-grid">
+      <div class="ev-card reveal"><span class="ev-metric neg">–21%</span><div class="ev-name">Тревожность (GAD-7)</div><div class="ev-pval">p &lt; 0.05</div><div class="ev-note">сопоставимо с фармакотерапией</div></div>
+      <div class="ev-card reveal delay-1"><span class="ev-metric neg">–12.6%</span><div class="ev-name">Депрессия (PHQ-9)</div><div class="ev-pval">p &lt; 0.05</div><div class="ev-note">средне-большой размер эффекта</div></div>
+      <div class="ev-card reveal delay-2"><span class="ev-metric neg">–8.1%</span><div class="ev-name">Истощение</div><div class="ev-pval">p &lt; 0.05</div><div class="ev-note">&nbsp;</div></div>
+      <div class="ev-card reveal"><span class="ev-metric pos">+9.5%</span><div class="ev-name">Качество жизни — здоровье</div><div class="ev-pval">p &lt; 0.001</div><div class="ev-note">&nbsp;</div></div>
+      <div class="ev-card reveal delay-1"><span class="ev-metric pos">+8.6%</span><div class="ev-name">Самоконтроль</div><div class="ev-pval">p &lt; 0.001</div><div class="ev-note">&nbsp;</div></div>
+      <div class="ev-card reveal delay-2"><span class="ev-metric pos">+7.3%</span><div class="ev-name">Оптимизм</div><div class="ev-pval">p &lt; 0.001</div><div class="ev-note">&nbsp;</div></div>
+    </div>
+    <p class="ev-footnote reveal">Исследование 2024.</p>
+  </div>
+</section>
+
+<!-- ПРОГРАММА -->
+<section id="program">
+  <div class="wrap">
+    <span class="sec-tag reveal">Что ждёт</span>
+    <h2 class="reveal">Программа интенсива</h2>
+    <div class="program-layout">
+      <div class="program-quote reveal-left">
+        — Место, где можно выдохнуть без роли, без ожиданий, без необходимости держать лицо<br><br>
+        — Сверка со своими природными силами — не с теми, которых от тебя ждут, а с теми, которые действительно твои
+      </div>
+      <div class="reveal-right">
+        <div class="prog-group">
+          <div class="prog-group-title">Практика</div>
+          <div class="prog-item"><span class="prog-dot"></span><div><div class="prog-item-title">Практика молчания</div><div class="prog-item-desc">Выключить внешний шум и встретиться с собой настоящим</div></div></div>
+          <div class="prog-item"><span class="prog-dot"></span><div><div class="prog-item-title">Группы Открытого диалога</div><div class="prog-item-desc">Работа с нервной системой через групповой контакт. Тело учится различать реальную и воображаемую угрозу</div></div></div>
+          <div class="prog-item"><span class="prog-dot"></span><div><div class="prog-item-title">Практика целеполагания</div><div class="prog-item-desc">Отличить ложные цели от своих и двигаться из «хочу», а не из «надо»</div></div></div>
+        </div>
+        <div class="prog-group">
+          <div class="prog-group-title">Фундамент</div>
+          <div class="prog-item"><span class="prog-dot"></span><div><div class="prog-item-title">Научная модель восстановления</div><div class="prog-item-desc">Нейробиология стресса и восстановления, хронобиологическая привязка, эффект коллективного интеллекта</div></div></div>
+          <div class="prog-item"><span class="prog-dot"></span><div><div class="prog-item-title">Теория функциональных систем П.К. Анохина</div><div class="prog-item-desc">В основе исследовательской работы</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФОРМАТ -->
+<section id="format">
+  <div class="wrap">
+    <span class="sec-tag reveal">Как устроен интенсив</span>
+    <h2 class="reveal">Архитектура формата</h2>
+    <p class="sec-sub reveal">Каждый параметр — не просто факт, а решение с обоснованием.</p>
+    <div class="format-nums">
+      <div class="format-num-card reveal"><div class="fmt-big">05</div><span class="fmt-tag">Дней</span><div class="fmt-title">Понедельник — пятница</div><div class="fmt-desc">Каждый день в одно и то же время. Хронобиологическая привязка снижает порог открытости.</div></div>
+      <div class="format-num-card reveal delay-1"><div class="fmt-big">2.5</div><span class="fmt-tag">Часа в день</span><div class="fmt-title">+ групповой чат</div><div class="fmt-desc">Асинхронная рефлексия в чате — мицелий между сессиями. Без него интенсив остаётся событием.</div></div>
+      <div class="format-num-card reveal delay-2"><div class="fmt-big">10</div><span class="fmt-tag">Человек макс</span><div class="fmt-title">Малая группа</div><div class="fmt-desc">Оптимальный размер для равного участия и коллективного интеллекта (Woolley et al., Science, 2010).</div></div>
+      <div class="format-num-card reveal delay-3"><div class="fmt-big">+1</div><span class="fmt-tag">Встреча</span><div class="fmt-title">Интеграционная</div><div class="fmt-desc">Шестая встреча замыкает макроцикл — без этого обучение остаётся фрагментарным.</div></div>
+    </div>
+    <div class="format-cards">
+      <div class="format-card reveal"><div class="fc-bg-num">00</div><div class="fc-title">Стартовая встреча</div><div class="fc-desc">17 мая — знакомство с группой, настройка на неделю</div></div>
+      <div class="format-card reveal delay-1"><div class="fc-bg-num">01</div><div class="fc-title">Ежедневные сессии</div><div class="fc-desc">10:00 – 12:30, 5 дней подряд, онлайн в малой группе</div></div>
+      <div class="format-card reveal delay-2"><div class="fc-bg-num">02</div><div class="fc-title">Малые группы</div><div class="fc-desc">8–10 человек — безопасное пространство для глубокой работы</div></div>
+      <div class="format-card reveal"><div class="fc-bg-num">03</div><div class="fc-title">Групповой чат</div><div class="fc-desc">Асинхронная рефлексия между сессиями, поддержка группы</div></div>
+      <div class="format-card reveal delay-1"><div class="fc-bg-num">04</div><div class="fc-title">5 практик</div><div class="fc-desc">Молчание, Открытый диалог, целеполагание и работа с нервной системой</div></div>
+      <div class="format-card full reveal delay-2"><div class="fc-bg-num">05</div><div class="fc-title">Интеграционная встреча</div><div class="fc-desc">Через ~3 недели после интенсива — замыкание макроцикла, перенос изменений в жизнь</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ДНИ -->
+<section id="days">
+  <div class="wrap">
+    <div class="days-header">
+      <div><span class="sec-tag">Расписание</span><h2>Что происходит на каждом дне</h2></div>
+      <div class="days-arrows">
+        <button class="day-arrow" onclick="navDays(-1)" aria-label="Назад">←</button>
+        <button class="day-arrow" onclick="navDays(1)" aria-label="Вперёд">→</button>
+      </div>
+    </div>
+    <div id="daysScroll">
+      <div class="day-card day-zero"><span class="day-label">День 0 · Воскресенье</span><div class="day-title">Целеполагание</div><ul class="day-topics"><li>Формулировка личного запроса на интенсив</li><li>Знакомство с группой в чате</li><li>Инструкция к неделе</li></ul><div class="day-time">Async (чат)</div></div>
+      <div class="day-card"><span class="day-label">День 1 · Понедельник</span><div class="day-title">Нейроцепция</div><ul class="day-topics"><li>Нейроцепция безопасности</li><li>Притирка группы</li><li>Первый контакт с материалом</li></ul><div class="day-time">2.5 часа</div></div>
+      <div class="day-card"><span class="day-label">День 2 · Вторник</span><div class="day-title">Углубление</div><ul class="day-topics"><li>Углубление доверия</li><li>Снятие социальных масок</li><li>Рост вовлечённости</li></ul><div class="day-time">2.5 часа</div></div>
+      <div class="day-card"><span class="day-label">День 3 · Среда</span><div class="day-title">Пиковая глубина</div><ul class="day-topics"><li>Трансперсональный уровень</li><li>Группа как организм</li><li>Пиковая глубина</li></ul><div class="day-time">2.5 часа</div></div>
+      <div class="day-card"><span class="day-label">День 4 · Четверг</span><div class="day-title">Первые сдвиги</div><ul class="day-topics"><li>Работа с ключевым материалом</li><li>Встреча с ограничением</li><li>Первые сдвиги</li></ul><div class="day-time">2.5 часа</div></div>
+      <div class="day-card"><span class="day-label">День 5 · Пятница</span><div class="day-title">Интеграция</div><ul class="day-topics"><li>Рефлексия и интеграция</li><li>Закрепление паттернов</li><li>Замыкание цикла</li></ul><div class="day-time">2.5 часа</div></div>
+      <div class="day-card"><span class="day-label">Встреча +1 · Через ~3 нед.</span><div class="day-title">Интеграционная встреча</div><ul class="day-topics"><li>Замыкание макроцикла</li><li>Перенос изменений в жизнь</li><li>Следующие шаги</li></ul><div class="day-time">Через ~3 недели</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- КОМАНДА -->
+<section id="team">
+  <div class="wrap">
+    <span class="sec-tag reveal">Команда</span>
+    <h2 class="reveal">Кто проведёт интенсив</h2>
+    <div id="teamScroll">
+      <div class="team-card">
+        <div class="team-photo"><img src="politsyn.jpg" alt="Владислав Полицын"></div>
+        <div class="team-name">Владислав Полицын</div>
+        <div class="team-role">Фасилитатор</div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo"><img src="andreeva.jpg" alt="Наталья Андреева"></div>
+        <div class="team-name">Наталья Андреева</div>
+        <div class="team-role">Фасилитатор</div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo"><img src="hamova.jpg" alt="Анастасия Хамова"></div>
+        <div class="team-name">Анастасия Хамова</div>
+        <div class="team-role">Фасилитатор</div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo"><img src="rybkina.jpg" alt="Наталья Рыбкина"></div>
+        <div class="team-name">Наталья Рыбкина</div>
+        <div class="team-role">Фасилитатор</div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo"><img src="nastoyashaya.jpg" alt="Олеся Настоящая"></div>
+        <div class="team-name">Олеся Настоящая</div>
+        <div class="team-role">Фасилитатор</div>
+      </div>
+    </div>
+    <div class="team-cert reveal">
+      <span class="team-cert-dot"></span>
+      <span class="team-cert-text">Все фасилитаторы прошли подготовку в Школе Открытого диалога и работают под супервизией. Метод разработан и апробирован на более чем 60 000 участников в 67 странах.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ДМИТРИЙ ШАМЕНКОВ -->
+<section id="dmitry">
+  <div class="wrap">
+    <div class="dmitry-layout">
+      <div class="reveal-left" style="text-align:center">
+        <div class="dmitry-avatar"><img src="shamenkov.webp" alt="Дмитрий Шаменков"></div>
+        <div class="dmitry-caption">Основатель<br>Школы Открытого диалога</div>
+      </div>
+      <div class="reveal-right">
+        <h3>Дмитрий Шаменков</h3>
+        <ul class="fact-list">
+          <li>Клинический психолог, нейрофизиолог</li>
+          <li>ПМГМУ им. И.М. Сеченова — научная база исследований</li>
+          <li>60K+ участников программ в 67 странах</li>
+          <li>25 лет исследований в области восстановления</li>
+          <li>Докторант Nova University Lisbon</li>
+          <li>Резидент Сколково</li>
+          <li>Зарегистрированное РКИ NCT07276451</li>
+        </ul>
+        <div class="dmitry-note">Автор метода, основанного на теории функциональных систем П.К. Анохина и современной нейробиологии.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ТАРИФЫ -->
+<section id="pricing">
+  <div class="wrap">
+    <span class="sec-tag reveal" style="text-align:center;display:block">Тарифы</span>
+    <h2 class="reveal" style="text-align:center">Выберите формат участия</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-name">Живой шаг</div>
+        <div class="pricing-price">30 000 <span>₽</span></div>
+        <ul class="pricing-list">
+          <li>5 онлайн-сессий 10:00–12:30</li>
+          <li>Стартовая встреча 17 мая</li>
+          <li>Интеграционная встреча +1</li>
+          <li>Групповой чат на неделю</li>
+          <li>Малая группа до 10 человек</li>
+        </ul>
+        <button class="btn-pricing secondary" onclick="scrollToForm()">Занять место</button>
+      </div>
+      <div class="pricing-card featured reveal delay-1">
+        <span class="pricing-badge">Расширенный</span>
+        <div class="pricing-name">Живой шаг + Разбор</div>
+        <div class="pricing-price">40 000 <span>₽</span></div>
+        <ul class="pricing-list">
+          <li>5 онлайн-сессий 10:00–12:30</li>
+          <li>Стартовая встреча 17 мая</li>
+          <li>Интеграционная встреча +1</li>
+          <li>Групповой чат на неделю</li>
+          <li>Малая группа до 10 человек</li>
+          <li>Персональный разбор с ведущим</li>
+        </ul>
+        <button class="btn-pricing primary" onclick="scrollToForm()">Занять место</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <span class="sec-tag reveal">Вопросы</span>
+    <h2 class="reveal">Часто спрашивают</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Что такое Открытый диалог и чем он отличается от обычной психотерапии?</span><span class="faq-icon">+</span></button>
+        <div class="faq-body">Открытый диалог — метод, разработанный в Финляндии, работающий с нервной системой через групповой контакт. В отличие от индивидуальной терапии, здесь задействован коллективный интеллект: группа становится инструментом восстановления. Это не тренинг и не курс лекций — это живой процесс.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Я очень занят. Как интенсив поместится в мой календарь?</span><span class="faq-icon">+</span></button>
+        <div class="faq-body">Сессии проходят 18–22 мая с 10:00 до 12:30. Это пять утренних блоков по 2.5 часа — большинство участников планируют остаток дня привычно. Групповой чат асинхронный — отвечаете, когда удобно. Плотность формата критична: без регулярного присутствия результат не формируется.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Нужно ли делиться личным? Я не привык открываться в группах.</span><span class="faq-icon">+</span></button>
+        <div class="faq-body">Никаких обязательств. Метод строится на безопасном пространстве, где каждый идёт в своём темпе. Многие участники говорят, что именно малый размер группы и конфиденциальность позволяют открыться там, где они не могли нигде раньше. Первый день — всегда мягкий.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Подходит ли, если у меня острая ситуация?</span><span class="faq-icon">+</span></button>
+        <div class="faq-body">Если речь о выгорании, хроническом стрессе, потере смысла — интенсив создан именно для этого. Если вы сейчас в острой клинической ситуации (суицидальные мысли, активная зависимость, острый психоз) — сначала нужна специализированная помощь. Напишите нам, и мы честно скажем, подходит ли вам этот формат.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">Что происходит после интенсива?</span><span class="faq-icon">+</span></button>
+        <div class="faq-body">Примерно через три недели проходит интеграционная встреча — она замыкает макроцикл изменений и помогает перенести результаты в реальную жизнь. Без неё интенсив рискует остаться просто событием, а не сдвигом.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">На что опирается метод научно?</span><span class="faq-icon">+</span></button>
+        <div class="faq-body">Метод основан на теории функциональных систем П.К. Анохина, нейробиологии стресса и восстановления, хронобиологии. Эффективность подтверждена исследованиями с ПМГМУ им. Сеченова (2014–2024) и зарегистрированным РКИ NCT07276451 в Nova University Lisbon. Инструменты: WHOQOL, GAD-7, PHQ-9.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФИНАЛЬНЫЙ CTA -->
+<section id="cta">
+  <div id="form-anchor"></div>
+  <div class="cta-wm" aria-hidden="true">ЖИВОЙ</div>
+  <div class="wrap">
+    <div class="cta-inner">
+      <span class="sec-tag reveal">Регистрация</span>
+      <h2 class="reveal">Сделай свой шаг</h2>
+      <p class="sec-sub reveal" style="margin-bottom:0">Оставьте заявку — мы запишем вас на первичную консультацию.</p>
+      <div class="form-box reveal">
+        <form id="contact-form" onsubmit="submitForm(event)">
+          <div class="form-field"><label class="form-label" for="f-name">Имя</label><input class="form-input" type="text" id="f-name" name="name" placeholder="Как к вам обращаться?" required></div>
+          <div class="form-field"><label class="form-label" for="f-tg">Telegram <span class="form-opt">(@username)</span></label><input class="form-input" type="text" id="f-tg" name="telegram" placeholder="@username" required></div>
+          <div class="form-field"><label class="form-label" for="f-email">Email <span class="form-opt">(необязательно)</span></label><input class="form-input" type="email" id="f-email" name="email" placeholder="your@email.com"></div>
+          <button class="form-submit" type="submit" id="form-btn">Отправить заявку</button>
+          <div id="form-status"></div>
+        </form>
+      </div>
+      <div class="cta-direct reveal">Или напишите напрямую: <a href="https://t.me/politsyn" target="_blank" rel="noopener">@politsyn</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <a href="#" class="footer-logo">ЖИВОЙ <span>ШАГ</span></a>
+      <div class="footer-links"><a href="https://t.me/politsyn" target="_blank" rel="noopener">Telegram @politsyn</a></div>
+      <span class="footer-copy">© 2026 Команда из школы открытого диалога · Онлайн-интенсив 18–22 мая</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Countdown
+function tick(){var t=new Date('2026-05-18T09:00:00'),n=new Date(),d=Math.max(0,t-n);function p(v){return v<10?'0'+v:''+v}document.getElementById('cd-d').textContent=p(Math.floor(d/86400000));document.getElementById('cd-h').textContent=p(Math.floor(d%86400000/3600000));document.getElementById('cd-m').textContent=p(Math.floor(d%3600000/60000));document.getElementById('cd-s').textContent=p(Math.floor(d%60000/1000))}
+tick();setInterval(tick,1000);
+
+// Header scroll
+window.addEventListener('scroll',function(){document.getElementById('header').classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+
+// Reveal
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function(el){obs.observe(el)});
+setTimeout(function(){document.querySelectorAll('#hero .reveal,#hero .reveal-left,#hero .reveal-right').forEach(function(el){el.classList.add('visible')})},100);
+
+// FAQ
+function toggleFaq(btn){var item=btn.closest('.faq-item'),body=item.querySelector('.faq-body'),open=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(o){o.classList.remove('open');o.querySelector('.faq-body').classList.remove('open')});if(!open){item.classList.add('open');body.classList.add('open')}}
+
+// Scroll
+function scrollToForm(){document.getElementById('form-anchor').scrollIntoView({behavior:'smooth',block:'center'})}
+
+// Form submit
+function submitForm(e){
+  e.preventDefault();
+  var btn=document.getElementById('form-btn'),st=document.getElementById('form-status');
+  var name=document.getElementById('f-name').value.trim(),tg=document.getElementById('f-tg').value.trim(),email=document.getElementById('f-email').value.trim();
+  if(!name||!tg){st.className='error';st.textContent='Пожалуйста, заполните имя и Telegram.';return}
+  btn.disabled=true;btn.textContent='Отправляем…';st.className='';st.textContent='';
+  fetch('https://formspree.io/f/xwvagglg',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:name,telegram:tg,email:email,_replyto:email,_subject:'Заявка на интенсив «Живой шаг»',message:'Имя: '+name+'\nTelegram: '+tg+'\nEmail: '+(email||'—')})})
+  .then(function(r){return r.json()}).then(function(d){if(d.ok){btn.textContent='Заявка отправлена ✓';st.className='success';st.textContent='Мы свяжемся с вами в ближайшее время!';document.getElementById('contact-form').reset()}else{throw new Error}})
+  .catch(function(){btn.disabled=false;btn.textContent='Отправить заявку';st.className='error';st.textContent='Что-то пошло не так. Напишите нам напрямую: @politsyn'})
+}
+
+// Drag scroll helper
+function makeDraggable(id){var el=document.getElementById(id),down=false,sx,sl;el.addEventListener('mousedown',function(e){down=true;sx=e.pageX-el.offsetLeft;sl=el.scrollLeft});el.addEventListener('mouseleave',function(){down=false});el.addEventListener('mouseup',function(){down=false});el.addEventListener('mousemove',function(e){if(!down)return;e.preventDefault();el.scrollLeft=sl-(e.pageX-el.offsetLeft-sx)*1.5})}
+makeDraggable('teamScroll');makeDraggable('daysScroll');
+
+// Days nav arrows
+function navDays(dir){document.getElementById('daysScroll').scrollBy({left:dir*300,behavior:'smooth'})}
+</script>
+</body>
+</html>
